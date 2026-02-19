@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Solutions — Ihr digitaler Partner für Handwerk & KFZ-Betriebe</title>
+<meta name="description" content="Moderne Webseiten und intelligente digitale Assistenten für Handwerksbetriebe und KFZ-Werkstätten. Kostenlose Probe — jetzt anfragen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #1a1a2e; background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  /* === NAV === */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15, 12, 41, 0.95); backdrop-filter: blur(20px);
+    padding: 16px 40px; display: flex; justify-content: space-between; align-items: center;
+    transition: box-shadow 0.3s;
+  }
+  .nav.scrolled { box-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+  .nav-logo { color: #fff; font-size: 1.3em; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; }
+  .nav-logo span { background: linear-gradient(135deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 30px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9em; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff !important; padding: 8px 22px; border-radius: 8px; font-weight: 600; }
+  .nav-cta:hover { opacity: 0.9; }
+  .nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5em; cursor: pointer; }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #fff; padding: 160px 40px 100px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(102,126,234,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(118,75,162,0.1) 0%, transparent 50%);
+    animation: heroGlow 15s ease-in-out infinite alternate;
+  }
+  @keyframes heroGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(5deg); } }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 18px; border-radius: 50px; font-size: 0.85em; font-weight: 500; margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+  }
+  .hero h1 { font-size: clamp(2.5em, 6vw, 4em); font-weight: 900; line-height: 1.1; margin-bottom: 20px; letter-spacing: -2px; }
+  .hero h1 .gradient { background: linear-gradient(135deg, #667eea, #a78bfa, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .tagline { font-size: clamp(1.1em, 2.5vw, 1.4em); font-weight: 300; opacity: 0.9; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px;
+    border-radius: 12px; font-weight: 600; font-size: 1em; text-decoration: none;
+    transition: all 0.3s ease; cursor: pointer; border: none;
+  }
+  .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; box-shadow: 0 8px 30px rgba(102,126,234,0.4); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(102,126,234,0.5); }
+  .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+  .hero-stats { display: flex; gap: 50px; justify-content: center; margin-top: 60px; }
+  .hero-stat { text-align: center; }
+  .hero-stat .number { font-size: 2em; font-weight: 800; background: linear-gradient(135deg, #667eea, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-stat .label { font-size: 0.85em; opacity: 0.7; margin-top: 4px; }
+
+  /* === PROBLEM === */
+  .problem-section { padding: 100px 40px; background: #f8f9fc; }
+  .problem-container { max-width: 900px; margin: 0 auto; }
+  .section-label { display: inline-block; font-size: 0.8em; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #667eea; margin-bottom: 16px; }
+  .problem-section h2 { font-size: clamp(1.8em, 4vw, 2.5em); font-weight: 800; margin-bottom: 50px; letter-spacing: -1px; color: #1a1a2e; }
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .problem-card {
+    background: #fff; padding: 30px; border-radius: 16px;
+    border: 1px solid #eee; transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .problem-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+  .problem-card .icon { font-size: 2em; margin-bottom: 16px; display: block; }
+  .problem-card h4 { font-size: 1.1em; font-weight: 700; margin-bottom: 8px; color: #e74c3c; }
+  .problem-card p { font-size: 0.95em; color: #666; }
+
+  /* === PACKAGES === */
+  .packages-section { padding: 100px 40px; }
+  .packages-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+  .packages-header h2 { font-size: clamp(1.8em, 4vw, 2.5em); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+  .packages-header p { font-size: 1.1em; color: #666; }
+  .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1050px; margin: 0 auto; }
+  .pkg {
+    background: #fff; border: 2px solid #eee; border-radius: 20px; padding: 40px 32px;
+    position: relative; transition: all 0.3s; display: flex; flex-direction: column;
+  }
+  .pkg:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+  .pkg.featured { border-color: #667eea; background: linear-gradient(180deg, #fafaff, #f0f0ff); }
+  .pkg-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, #667eea, #764ba2); color: #fff;
+    padding: 6px 24px; border-radius: 50px; font-size: 0.75em; font-weight: 700; letter-spacing: 1px; white-space: nowrap;
+  }
+  .pkg h3 { font-size: 1.2em; font-weight: 700; color: #302b63; margin-bottom: 6px; }
+  .pkg .price { font-size: 2.8em; font-weight: 900; color: #1a1a2e; margin: 16px 0 4px; letter-spacing: -2px; }
+  .pkg .price-note { font-size: 0.85em; color: #888; margin-bottom: 24px; }
+  .pkg ul { list-style: none; flex-grow: 1; margin-bottom: 24px; }
+  .pkg li { padding: 10px 0; font-size: 0.95em; border-bottom: 1px solid #f0f0f0; display: flex; align-items: flex-start; gap: 10px; }
+  .pkg li::before { content: "✓"; color: #27ae60; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .pkg .btn { width: 100%; justify-content: center; }
+  .pkg.free .btn-primary { background: #27ae60; box-shadow: 0 8px 30px rgba(39,174,96,0.3); }
+
+  /* === ASSISTANT === */
+  .assistant-section { padding: 100px 40px; background: #f8f9fc; }
+  .assistant-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+  .assistant-header h2 { font-size: clamp(1.8em, 4vw, 2.5em); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+  .assistant-header p { font-size: 1.15em; color: #666; }
+  .assistant-price { font-weight: 700; color: #667eea; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .feature-card {
+    background: #fff; padding: 32px; border-radius: 16px; border: 1px solid #eee;
+    transition: all 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+  .feature-card .icon { font-size: 2.5em; margin-bottom: 16px; display: block; }
+  .feature-card h4 { font-size: 1.1em; font-weight: 700; color: #302b63; margin-bottom: 10px; }
+  .feature-card p { font-size: 0.93em; color: #666; line-height: 1.6; }
+
+  /* === HOW IT WORKS === */
+  .how-section { padding: 100px 40px; }
+  .how-header { text-align: center; max-width: 600px; margin: 0 auto 60px; }
+  .how-header h2 { font-size: clamp(1.8em, 4vw, 2.5em); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+  .how-header p { font-size: 1.1em; color: #666; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto; }
+  .step { text-align: center; position: relative; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; font-size: 1.5em; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px; box-shadow: 0 8px 24px rgba(102,126,234,0.3);
+  }
+  .step h4 { font-size: 1.05em; font-weight: 700; color: #302b63; margin-bottom: 8px; }
+  .step p { font-size: 0.9em; color: #666; max-width: 200px; margin: 0 auto; }
+
+  /* === CTA / CONTACT === */
+  .cta-section {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #fff; padding: 100px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(102,126,234,0.15) 0%, transparent 60%);
+  }
+  .cta-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+  .cta-section h2 { font-size: clamp(1.8em, 4vw, 2.5em); font-weight: 800; margin-bottom: 16px; letter-spacing: -1px; }
+  .cta-section p { font-size: 1.15em; opacity: 0.9; margin-bottom: 40px; }
+  .cta-email {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 40px; background: #fff; color: #302b63;
+    font-weight: 700; font-size: 1.15em; border-radius: 14px; text-decoration: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2); transition: all 0.3s;
+  }
+  .cta-email:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+  /* === FOOTER === */
+  .footer { text-align: center; padding: 30px 40px; font-size: 0.85em; color: #999; background: #fafafa; }
+
+  /* === ANIMATIONS === */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* === MOBILE === */
+  @media (max-width: 768px) {
+    .nav { padding: 14px 20px; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(15,12,41,0.98); flex-direction: column; padding: 20px; gap: 16px; }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: block; }
+    .hero { padding: 130px 24px 80px; }
+    .hero-stats { gap: 24px; }
+    .hero-stat .number { font-size: 1.5em; }
+    .problem-section, .packages-section, .assistant-section, .how-section, .cta-section { padding: 70px 24px; }
+    .packages-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+    .features-grid { grid-template-columns: 1fr; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Modern <span>Solutions</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menü">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#problem">Warum wir</a></li>
+    <li><a href="#pakete">Pakete</a></li>
+    <li><a href="#assistent">Assistent</a></li>
+    <li><a href="#ablauf">Ablauf</a></li>
+    <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🚀 Kostenlose Probe — kein Risiko</div>
+    <h1>Ihre Webseite.<br><span class="gradient">Endlich modern.</span></h1>
+    <p class="tagline">Moderne Webseiten und intelligente Assistenten, die Ihnen Kunden bringen und Zeit sparen.</p>
+    <div class="hero-buttons">
+      <a href="#kontakt" class="btn btn-primary">Kostenlos testen →</a>
+      <a href="#pakete" class="btn btn-secondary">Pakete ansehen</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="number">0 €</div><div class="label">Startkosten</div></div>
+      <div class="hero-stat"><div class="number">5</div><div class="label">Werktage</div></div>
+      <div class="hero-stat"><div class="number">100%</div><div class="label">Mobilfreundlich</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem-section" id="problem">
+  <div class="problem-container">
+    <span class="section-label">Das Problem</span>
+    <h2>Kennen Sie das?</h2>
+    <div class="problem-grid">
+      <div class="problem-card fade-up">
+        <span class="icon">📱</span>
+        <h4>Nicht mobilfreundlich</h4>
+        <p>Ihre Webseite sieht auf dem Handy nicht gut aus — und 70% Ihrer Kunden suchen dort.</p>
+      </div>
+      <div class="problem-card fade-up">
+        <span class="icon">🔍</span>
+        <h4>Bei Google unsichtbar</h4>
+        <p>Potenzielle Kunden finden Sie nicht, weil Ihre Seite nicht optimiert ist.</p>
+      </div>
+      <div class="problem-card fade-up">
+        <span class="icon">⏰</span>
+        <h4>Keine Zeit für E-Mails</h4>
+        <p>Sie verbringen Stunden mit Anfragen und Terminplanung statt mit Ihrer Arbeit.</p>
+      </div>
+      <div class="problem-card fade-up">
+        <span class="icon">📨</span>
+        <h4>Anfragen gehen verloren</h4>
+        <p>Kunden schreiben — aber Sie stehen in der Werkstatt und können nicht sofort antworten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages-section" id="pakete">
+  <div class="packages-header">
+    <span class="section-label">Unsere Pakete</span>
+    <h2>Für jeden Betrieb das Richtige</h2>
+    <p>Starten Sie kostenlos — zahlen Sie nur, wenn Sie überzeugt sind.</p>
+  </div>
+  <div class="packages-grid">
+    <div class="pkg free fade-up">
+      <h3>Starter</h3>
+      <div class="price">0 €</div>
+      <div class="price-note">Kostenlos & unverbindlich</div>
+      <ul>
+        <li>Neue Startseite als Probe</li>
+        <li>Modernes, mobilfreundliches Design</li>
+        <li>Fertig in 5 Werktagen</li>
+        <li>Sie entscheiden danach</li>
+      </ul>
+      <a href="#kontakt" class="btn btn-primary">Jetzt testen</a>
+    </div>
+    <div class="pkg featured fade-up">
+      <span class="pkg-badge">★ BESTE WAHL</span>
+      <h3>Komplett-Paket</h3>
+      <div class="price">990 €</div>
+      <div class="price-note">Webseite + 2 Monate Assistent gratis</div>
+      <ul>
+        <li>Komplette Webseite (5–8 Seiten)</li>
+        <li>30% Rabatt auf den Standardpreis</li>
+        <li>Digitaler Assistent inklusive</li>
+        <li>2 Monate kostenlos testen</li>
+        <li>Google-Optimierung (SEO)</li>
+        <li>DSGVO-konform</li>
+      </ul>
+      <a href="#kontakt" class="btn btn-primary">Anfragen</a>
+    </div>
+    <div class="pkg fade-up">
+      <h3>Webseite</h3>
+      <div class="price">1.490 €</div>
+      <div class="price-note">Einmalig</div>
+      <ul>
+        <li>5–8 professionelle Seiten</li>
+        <li>Mobilfreundliches Design</li>
+        <li>Kontaktformular & Karte</li>
+        <li>Fotogalerie</li>
+        <li>Google-Optimierung (SEO)</li>
+        <li>DSGVO-konform</li>
+        <li>Fertig in 2 Wochen</li>
+      </ul>
+      <a href="#kontakt" class="btn btn-primary">Anfragen</a>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL ASSISTANT -->
+<section class="assistant-section" id="assistent">
+  <div class="assistant-header">
+    <span class="section-label">Digitaler Assistent</span>
+    <h2>Wie ein Mitarbeiter, der nie schläft</h2>
+    <p>Ihr persönlicher Assistent für E-Mails, Termine und mehr — <span class="assistant-price">ab 249 €/Monat</span></p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <span class="icon">📧</span>
+      <h4>E-Mails beantworten</h4>
+      <p>Kundenanfragen werden innerhalb von Minuten beantwortet — professionell und freundlich, auch am Wochenende.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="icon">📅</span>
+      <h4>Termine planen</h4>
+      <p>Kunden können Termine anfragen und bestätigen — automatisch, ohne dass Sie zum Telefon greifen müssen.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="icon">⭐</span>
+      <h4>Google-Bewertungen</h4>
+      <p>Antworten auf Kundenbewertungen bei Google — höflich und professionell, damit Ihr Ruf stimmt.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <span class="icon">🔧</span>
+      <h4>Webseiten-Pflege</h4>
+      <p>Texte ändern, Bilder aktualisieren, neue Angebote einstellen — sagen Sie einfach Bescheid.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="ablauf">
+  <div class="how-header">
+    <span class="section-label">So funktioniert's</span>
+    <h2>In 4 Schritten zum Erfolg</h2>
+    <p>Einfach, schnell und ohne Risiko.</p>
+  </div>
+  <div class="steps">
+    <div class="step fade-up">
+      <div class="step-num">1</div>
+      <h4>Kostenlose Probe</h4>
+      <p>Wir gestalten Ihre neue Startseite — gratis und unverbindlich.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">2</div>
+      <h4>Sie entscheiden</h4>
+      <p>Gefällt es Ihnen? Dann machen wir die komplette Webseite.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">3</div>
+      <h4>Assistent startet</h4>
+      <p>Ihr digitaler Assistent übernimmt E-Mails, Termine und mehr.</p>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">4</div>
+      <h4>Sie wachsen</h4>
+      <p>Mehr Kunden, weniger Stress. Konzentrieren Sie sich aufs Handwerk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="cta-section" id="kontakt">
+  <div class="cta-content">
+    <h2>Bereit für den nächsten Schritt?</h2>
+    <p>Schreiben Sie uns — wir melden uns innerhalb von 24 Stunden mit Ihrer kostenlosen Probe.</p>
+    <a class="cta-email" href="mailto:modern.solution@icloud.com">✉️ modern.solution@icloud.com</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  © 2026 Modern Solutions. Alle Rechte vorbehalten. | Keine Cookies. Kein Tracking. DSGVO-konform.
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile nav toggle
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Close mobile nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
